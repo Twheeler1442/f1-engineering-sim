@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEX FORGE</title>
+<meta name="claude:search" content="APEX FORGE is an original Formula-style car engineering game: build a single-seater from era packs, explode it into its assemblies in 3D, tune the setup, and prove changes in a wind tunnel, dyno, porpoising rig and lap solver with telemetry. It looks like a dark motorsport engineering workstation with a 3D garage, cyan data overlays and versioned test records. Also an engineering sandbox, racing car simulator and vehicle dynamics lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE  work tool with an occasion's glamour: a premium engineering facility at night
+   IDEA   a race team's engineering bay: the car on a lit stand, instruments around it
+   PICTURE the original modular car in 3D, explodable, with live force and flow overlays
+   COLOUR graphite ground, steel panels, engineering cyan for data, amber warn, red fail, green verified
+   TYPE   Saira Semi Condensed for figures and titles, IBM Plex Sans for text
+   LAYOUT laptop: command strip, nav rail, 3D stage, inspector. phone: strip, stage, tab row, panel */
+:root{color-scheme:dark;--bg:#0a0d12;--p1:#10151c;--p2:#161d27;--p3:#1d2632;--line:#26313f;--ink:#e8eef4;--mute:#9aa8b8;--cy:#45d6e6;--cy2:#1c6f7a;--am:#ffb020;--rd:#ff5262;--gn:#3ddc84;--mid:#13223d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,.num{font-family:"Saira Semi Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+button,select,input,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tooldet>summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;gap:6px;min-height:28px}.tooldet>summary::before{content:'▸';color:var(--cy)}.tooldet[open]>summary::before{content:'▾'}.tooldet[open]>summary{margin-bottom:6px}
+@media (min-width:601px){.tooldet>summary{display:none}}
+</style>
+</head>
+<body>
+<style>
+#app{display:grid;height:100%;grid-template-columns:76px minmax(0,1fr) minmax(340px,400px);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"cmd cmd cmd" "nav stage panel"}
+.cmd{grid-area:cmd;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 14px;background:var(--p1);border-bottom:1px solid var(--line)}
+.brand{font:700 20px/1 "Saira Semi Condensed",sans-serif;letter-spacing:.02em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand svg{width:26px;height:26px}
+.proj{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.proj input{background:transparent;border:1px solid transparent;border-radius:6px;padding:4px 6px;width:13ch;font-weight:600}
+.proj input:hover,.proj input:focus{border-color:var(--line);outline:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--p2);font-size:13px;white-space:nowrap}
+.chip.ok{border-color:#1f6b45;color:#8ff0bb}.chip.warn{border-color:#7a5a12;color:#ffd27a}.chip.bad{border-color:#7a2430;color:#ff9aa5}.chip.info{border-color:var(--cy2);color:#9eeef7}
+.cmd .sp{flex:1}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:6px 10px;min-height:34px;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--p3);color:var(--ink)}
+.btn{background:var(--p2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#3a4a5e}.btn:focus-visible,.seg button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cy);outline-offset:1px}
+.btn.pri{background:var(--cy);color:#04232a;border-color:var(--cy);font-weight:600}
+.btn.sm{min-height:30px;padding:3px 9px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+select,input[type=text],input[type=number],textarea{background:var(--p2);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:36px}
+#nav{grid-area:nav;background:var(--p1);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;padding:8px 6px;overflow:auto}
+#nav button{background:transparent;border:0;border-radius:10px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mute);cursor:pointer;font-size:12.5px;min-height:56px}
+#nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6}
+#nav button[aria-current=page]{background:var(--p3);color:var(--ink)}
+#nav button[aria-current=page] svg{stroke:var(--cy)}
+</style>
+<div id="app">
+<header class="cmd">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22 L14 6 L18 6 L11 17 L29 17 L27 22 Z" fill="#45d6e6"/><path d="M15 26 L21 17 L25 17 L19 26 Z" fill="#e8eef4"/></svg>APEX FORGE</div>
+  <div class="proj"><input id="teamName" aria-label="Team name"><input id="carName" aria-label="Car name"><span id="verChip" class="chip"></span></div>
+  <label class="chip" style="padding:0 0 0 9px">Era <select id="eraSel" aria-label="Era rule pack" style="border:0;min-height:30px;background:transparent"></select></label>
+  <span id="ruleChip" class="chip"></span>
+  <span class="sp"></span>
+  <div class="seg" id="levelSeg" role="group" aria-label="Complexity"><button data-l="guided">Guided</button><button data-l="engineer">Engineer</button><button data-l="research">Research</button></div>
+  <button class="btn sm" id="undoBtn" title="Undo (Ctrl+Z)">Undo</button><button class="btn sm" id="redoBtn" title="Redo (Ctrl+Shift+Z)">Redo</button>
+  <button class="btn sm" id="saveBtn">Save version</button>
+  <button class="btn sm" id="soundBtn" aria-pressed="false">Sound off</button><input type="range" id="volSl" min="0" max="1" step="0.01" value="0.55" style="width:90px;--v:55%" aria-label="Volume">
+</header>
+<nav id="nav" aria-label="Workspaces"></nav>
+<style>
+#stage{grid-area:stage;position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#141c27 0%,#0a0d12 70%)}
+#c3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#fallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:var(--mute)}
+.ov{position:absolute;z-index:2}
+#tools{top:10px;left:10px;display:flex;flex-direction:column;gap:8px;max-width:min(330px,calc(100% - 20px))}
+.glass{background:rgba(14,19,26,.82);border:1px solid var(--line);border-radius:10px;padding:8px 10px;backdrop-filter:blur(6px)}
+#tools .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#cams{top:10px;right:10px;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:52%}
+#cams button{min-height:32px;padding:3px 9px;font-size:13px}
+#stageNote{left:10px;bottom:92px;font-size:13px;color:var(--mute);max-width:70%}
+#strip{left:0;right:0;bottom:0;display:flex;gap:0;overflow-x:auto;background:rgba(10,13,18,.9);border-top:1px solid var(--line)}
+.kpi{flex:1 0 auto;min-width:112px;padding:8px 12px;border-right:1px solid var(--line)}
+.kpi b{display:block;font:600 21px/1.1 "Saira Semi Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.kpi i{font-style:normal;font-size:11.5px;color:var(--cy);display:block;white-space:nowrap}
+.kpi i.t{color:var(--gn)}.kpi i.n{color:var(--mute)}
+.lbl3{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-120%);background:rgba(6,10,14,.85);border:1px solid var(--cy2);color:#cff7fb;padding:2px 8px;border-radius:6px;font-size:12.5px;white-space:nowrap}
+.lbl3.f{border-color:#3b4a5c;color:#dfe7ef}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:30px;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--cy) var(--v,50%),#2a3442 var(--v,50%));border-radius:4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#e8eef4;border:3px solid var(--cy);margin-top:-7px}
+input[type=range]::-moz-range-track{height:4px;background:#2a3442;border-radius:4px}
+input[type=range]::-moz-range-progress{height:4px;background:var(--cy);border-radius:4px}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#e8eef4;border:3px solid var(--cy)}
+body.hideui #tools,body.hideui #cams,body.hideui #strip,body.hideui #stageNote,body.hideui #lbls{display:none!important}
+#tele{position:absolute;inset:0;display:none;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:10px 10px 10px;overflow:auto}
+#tele .card{background:var(--p1);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;min-height:200px}
+#tele .card h3{margin:0 0 4px;font-size:15px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#tele .card h3 select{min-height:28px;padding:2px 6px;font:13px "IBM Plex Sans",sans-serif}
+.fig{position:relative;flex:1;min-height:150px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12px "IBM Plex Sans",sans-serif;fill:#9aa8b8}
+svg text.v{fill:#e8eef4}
+</style>
+<main id="stage" aria-label="Vehicle stage">
+  <canvas id="c3d" aria-label="3D vehicle view. Drag to orbit, pinch or scroll to zoom, tap a part to inspect."></canvas>
+  <div id="fallback"><div><h2>3D renderer unavailable</h2><p>WebGL or the 3D library could not start here. Every engineering tool still works from the panel.</p></div></div>
+  <div id="tools" class="ov"></div>
+  <div id="cams" class="ov"></div>
+  <div id="stageNote" class="ov"></div>
+  <div id="lbls"></div>
+  <div id="tele"></div>
+  <div id="strip" class="ov" aria-label="Performance strip"></div>
+  <button id="uiShow" class="btn sm ov" data-act="showui" style="display:none;top:10px;right:10px;background:rgba(14,19,26,.7)">Show controls</button>
+</main>
+<style>
+#panel{grid-area:panel;background:var(--p1);border-left:1px solid var(--line);overflow:auto;padding:14px 14px 40px}
+#panel h2{margin:0 0 2px;font-size:26px;line-height:1.05;font-weight:700}
+#panel h3{margin:18px 0 6px;font-size:17px;font-weight:600}
+#panel .sub{color:var(--mute);margin:0 0 10px;font-size:13.5px}
+.box{background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fld{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+.fld>span{font-size:13px;color:var(--mute)}
+.fld select{width:100%}
+.sl{padding:6px 0;border-bottom:1px solid var(--line)}
+.sl .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sl .top b{font:600 16px "Saira Semi Condensed",sans-serif;white-space:nowrap}
+.sl .top em{font-style:normal;color:var(--mute);font-size:12.5px;white-space:nowrap;flex:none}
+.sl .top b{flex:none}
+.sl .why{font-size:12.5px;color:var(--mute)}
+.sl.chg .top b{color:var(--cy)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st{display:inline-block;min-width:74px;text-align:center;border-radius:6px;padding:0 6px;font-size:12.5px;font-weight:600}
+.st.pass{background:#103a26;color:#8ff0bb}.st.fail{background:#4a1520;color:#ffb0b8}.st.warn{background:#4a3710;color:#ffd27a}.st.info{background:#0f3440;color:#9eeef7}.st.unsupported{background:#2d2140;color:#d6c2ff}
+.tree{list-style:none;margin:0;padding:0}
+.tree li{margin:0}
+.tree .grp{font-weight:600;margin-top:8px;color:var(--mute);font-size:13px}
+.tree .it{display:flex;align-items:center;gap:6px;padding:3px 4px;border-radius:6px;cursor:pointer}
+.tree .it:hover{background:var(--p3)}
+.tree .it.sel{background:#0f3440}
+.tree .it .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tree .eye{background:transparent;border:0;cursor:pointer;color:var(--mute);min-width:32px;min-height:28px}
+.pp{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:2px 10px;font-size:13.5px}
+.pp dt{color:var(--mute)}.pp dd{margin:0}
+.tabs2{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 10px}
+.tabs2 button{background:var(--p2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:34px;cursor:pointer;color:var(--mute)}
+.tabs2 button[aria-pressed=true]{border-color:var(--cy);color:var(--ink)}
+.cfig{position:relative;height:190px;margin:6px 0}
+.cfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.big{font:700 34px/1 "Saira Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--mute)}
+.rec{border-left:3px solid var(--cy);padding:6px 10px;margin:8px 0;background:var(--p2);border-radius:0 8px 8px 0}
+.rec.w{border-color:var(--am)}
+.res,.gd{display:none}
+body[data-level=research] .res{display:block}
+body[data-level=guided] .gd{display:block}
+body[data-level=guided] .eng{display:none}
+code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;overflow-wrap:anywhere}
+.eq{background:#0b1118;border:1px solid var(--line);border-radius:8px;padding:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;white-space:pre-wrap;color:#bfeff5;margin:6px 0}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;border:1px solid #0006}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:3px;margin-right:4px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0f3440;border:1px solid var(--cy2);padding:8px 14px;border-radius:10px;z-index:20;display:none;max-width:90vw}
+@media (max-width:980px){
+  html,body{height:auto;overflow:auto}
+  #app{display:block}
+  #stage{height:48svh;min-height:300px}
+  #nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;padding:4px}
+  #nav button{min-width:64px;flex:none}
+  #panel{border-left:0;overflow:visible}
+  #tele{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:minmax(220px,auto)}
+  #cams{max-width:60%}
+  .kpi{min-width:100px;flex-basis:auto;padding:6px 9px}.kpi b{font-size:18px}
+  #stageNote{display:none}
+}
+@media (max-width:600px){
+  .cmd{gap:6px 8px;padding:6px 10px}#teamName,#redoBtn,#saveBtn,#volSl{display:none}.proj input{width:12ch}.brand{font-size:17px}
+  .seg button{padding:4px 8px;min-height:32px;font-size:13px}
+  #tools{left:6px;top:6px;max-width:calc(100% - 12px)}#tools .glass{padding:6px 8px}
+  #cams{top:auto;bottom:64px;left:0;right:0;max-width:none;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:0 6px}
+  #cams button{flex:none}
+  #stage{height:60svh;min-height:340px}
+}
+</style>
+<aside id="panel" aria-live="polite"></aside>
+</div>
+<div id="toast" role="status"></div>
